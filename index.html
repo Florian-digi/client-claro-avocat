@@ -507,7 +507,23 @@
           </div>
 
           <form class="contact-form reveal" id="contact-form" novalidate>
-            <div class="form-fields" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="form-fields">
+              <!-- Anti-spam : champ invisible, rempli seulement par les robots -->
+              <div class="form-trap" aria-hidden="true">
+                <label for="cf-website">Ne pas remplir</label>
+                <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <!-- Suivi publicitaire : remplis par main.js à partir de l'URL d'arrivée -->
+              <input type="hidden" name="gclid" />
+              <input type="hidden" name="gbraid" />
+              <input type="hidden" name="wbraid" />
+              <input type="hidden" name="fbclid" />
+              <input type="hidden" name="ttclid" />
+              <input type="hidden" name="utm_source" />
+              <input type="hidden" name="utm_medium" />
+              <input type="hidden" name="utm_campaign" />
+              <input type="hidden" name="utm_term" />
+              <input type="hidden" name="utm_content" />
               <div class="form-row">
                 <div class="form-field">
                   <label for="cf-nom">Nom</label>
@@ -534,11 +550,16 @@
                 <label for="cf-message">Message</label>
                 <textarea id="cf-message" name="message" rows="3"></textarea>
               </div>
-              <p class="form-note">Ce formulaire est confidentiel. Aucune information n'est transmise à un tiers.</p>
+              <label class="form-consent">
+                <input type="checkbox" name="consent" value="oui" required />
+                <span>J'accepte que mes informations soient utilisées pour traiter ma demande et être recontacté(e) par le cabinet.</span>
+              </label>
+              <p class="form-note">Vos informations servent uniquement à traiter votre demande. <a href="https://claro-avocat.fr/mentions-legales/">Mentions légales</a></p>
               <button type="submit" class="btn btn-primary">Exposer ma situation, en confidentiel</button>
+              <p class="form-status" id="form-status" role="alert"></p>
             </div>
 
-            <div class="form-success">
+            <div class="form-success" tabindex="-1">
               <h3>Demande bien reçue.</h3>
               <p>Un avocat du cabinet vous recontacte sous 24h. En cas d'urgence (garde à vue), appelez directement le 01 89 16 34 12.</p>
             </div>
