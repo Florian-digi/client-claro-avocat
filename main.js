@@ -166,10 +166,11 @@
       return;
     }
 
-    // Conversion : lue par GTM quand le conteneur sera posé (skill tracking-ads)
+    // Conversion lue par GTM. Nom volontairement unique : `form_submit` se déclenchait aussi
+    // sur l'événement automatique gtm.formSubmit, donc sur des formulaires incomplets.
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
-      event: 'form_submit',
+      event: 'lead_envoye',
       lead_id: leadId,
       email: data.email,
       phone: toE164(data.telephone)
