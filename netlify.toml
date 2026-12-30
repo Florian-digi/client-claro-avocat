@@ -33,6 +33,16 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000"
 
+[[headers]]
+  for = "/audience/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/audience/polices/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
 # Variantes d'adresse : la page officielle est /stupefiants/ (sans accent, sûr dans Google Ads).
 [[redirects]]
   from = "/stupefiant"
@@ -40,11 +50,11 @@
   status = 301
 
 [[redirects]]
-  from = "/stupéfiant"
+  from = "/stup%C3%A9fiant"
   to = "/stupefiants/"
   status = 301
 
 [[redirects]]
-  from = "/stupéfiants"
+  from = "/stup%C3%A9fiants"
   to = "/stupefiants/"
   status = 301
