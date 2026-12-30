@@ -22,3 +22,29 @@
   for = "/crpc/polices/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/stupefiants/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/stupefiants/polices/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+# Variantes d'adresse : la page officielle est /stupefiants/ (sans accent, sûr dans Google Ads).
+[[redirects]]
+  from = "/stupefiant"
+  to = "/stupefiants/"
+  status = 301
+
+[[redirects]]
+  from = "/stupéfiant"
+  to = "/stupefiants/"
+  status = 301
+
+[[redirects]]
+  from = "/stupéfiants"
+  to = "/stupefiants/"
+  status = 301
